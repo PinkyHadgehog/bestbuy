@@ -1,20 +1,34 @@
 from products import Product
+from store import Store
 
 
 def main():
-    bose = Product("Bose QuietComfort Earbuds", 250, 500)
-    mac = Product("MacBook Air M2", 1450, 100)
+    # Produkte erstellen
+    mac = Product("MacBook Air M2", price=1450, quantity=100)
+    bose = Product("Bose QuietComfort Earbuds", price=250, quantity=500)
+    pixel = Product("Google Pixel 7", price=500, quantity=250)
 
-    bose.show() #checks whether show() works.
-    mac.show() #checks whether show() works.
+    # Store erstellen
+    product_list = [mac, bose]
+    best_buy = Store(product_list)
 
-    print(bose.buy(50)) #checks whether the purchase price is calculated correctly and the quantity is reduced.
-    print(mac.buy(100)) # buys all MacBooks, so the quantity becomes 0.
+    # add_product() testen
+    best_buy.add_product(pixel)
 
-    print(mac.is_active())
+    # get_all_products() testen
+    active_products = best_buy.get_all_products()
+    print(active_products)
 
-    bose.set_quantity(1000) #checks if set_quantity() updates the stock correctly.
-    bose.show()
+    # get_total_quantity() testen
+    print(best_buy.get_total_quantity())
+
+    # order() testen
+    price = best_buy.order([
+        (active_products[0], 1),
+        (active_products[1], 2)
+    ])
+
+    print(f"Order cost: {price} dollars.")
 
 
 if __name__ == "__main__":
