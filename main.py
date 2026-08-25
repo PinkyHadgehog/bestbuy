@@ -50,7 +50,8 @@ def start(store):
 
             total_price = store.order(shopping_list)
 
-            print(f"Order cost: {total_price} dollars.")
+            print(f"Product added to list! Order cost: {total_price} dollars.")
+
 
         elif choice == "4":
             print("Goodbye!")
